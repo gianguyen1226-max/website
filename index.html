@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gia Nguyen — Finance &amp; Business Analytics</title>
+<meta name="description" content="Gia Nguyen — Finance and Business Analytics &amp; Information Systems student at USF Muma College of Business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A2B;
+    --ink-2:#152540;
+    --parchment:#F2ECDD;
+    --parchment-dim:#E7DFC9;
+    --cream-text:#EDE6D6;
+    --cream-text-dim:#B9C0CC;
+    --navy-text:#1B2A44;
+    --navy-text-dim:#57637A;
+    --brass:#C9A24B;
+    --brass-dim:#8E7638;
+    --green:#3FA36B;
+    --rule:rgba(201,162,75,0.35);
+
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+    --max: 1040px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream-text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--brass); color:var(--ink);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,26,43,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(201,162,75,0.18);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .nav-mark{
+    font-family:var(--serif); font-weight:600; font-size:19px;
+    letter-spacing:0.01em; text-decoration:none; color:var(--cream-text);
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .nav-mark .ticker{
+    font-family:var(--mono); font-size:11px; color:var(--green);
+    letter-spacing:0.08em;
+  }
+  nav.links{display:flex; gap:28px; font-size:14px;}
+  nav.links a{
+    text-decoration:none; color:var(--cream-text-dim);
+    letter-spacing:0.02em;
+    transition:color .2s ease;
+    position:relative;
+  }
+  nav.links a:hover{color:var(--brass);}
+  .nav-toggle{display:none;}
+
+  /* ticker tape — signature element */
+  .ticker-tape{
+    overflow:hidden;
+    border-bottom:1px solid rgba(201,162,75,0.18);
+    background:var(--ink-2);
+    white-space:nowrap;
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:scroll-tape 38s linear infinite;
+    padding:9px 0;
+  }
+  .ticker-track span{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:var(--cream-text-dim);
+    padding:0 22px;
+    border-right:1px solid rgba(201,162,75,0.18);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .ticker-track span.up::before{content:"▲"; color:var(--green); font-size:9px;}
+  .ticker-track span.flat::before{content:"◆"; color:var(--brass); font-size:8px;}
+  @keyframes scroll-tape{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 90px;
+    overflow:hidden;
+  }
+  .hero-chart{
+    position:absolute; inset:0;
+    z-index:0;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--brass);
+    display:inline-block;
+  }
+  h1.hero-name{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(48px, 7.4vw, 86px);
+    line-height:1.02;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+    color:var(--cream-text);
+  }
+  h1.hero-name em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--brass);
+  }
+  .hero-role{
+    font-size:clamp(16px, 2vw, 19px);
+    color:var(--cream-text-dim);
+    max-width:560px;
+    margin:0 0 36px;
+  }
+  .hero-role strong{color:var(--cream-text); font-weight:600;}
+
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px;}
+  .btn{
+    font-family:var(--sans);
+    font-size:14px; font-weight:600;
+    letter-spacing:0.01em;
+    padding:13px 24px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--brass); color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px); background:#DAB35F;}
+  .btn-ghost{border-color:rgba(237,230,214,0.28); color:var(--cream-text);}
+  .btn-ghost:hover{border-color:var(--brass); color:var(--brass); transform:translateY(-2px);}
+
+  .hero-stats{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    border-top:1px solid rgba(201,162,75,0.25);
+    padding-top:26px;
+    gap:20px;
+  }
+  .stat dt{
+    font-family:var(--mono);
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--cream-text-dim); margin-bottom:8px;
+  }
+  .stat dd{
+    margin:0;
+    font-family:var(--serif);
+    font-size:26px; font-weight:600;
+    color:var(--cream-text);
+  }
+  .stat dd small{
+    font-family:var(--sans); font-size:13px; font-weight:400;
+    color:var(--cream-text-dim); display:block; margin-top:2px;
+  }
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:78px 0;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:44px; flex-wrap:wrap; gap:12px;
+  }
+  .section-num{
+    font-family:var(--mono); font-size:12px; color:var(--brass);
+    letter-spacing:0.08em;
+  }
+  h2.section-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px, 3.4vw, 38px);
+    margin:6px 0 0;
+    color:var(--cream-text);
+  }
+  .section-note{
+    font-size:14px; color:var(--cream-text-dim); max-width:280px; text-align:right;
+  }
+
+  /* ---------- PARCHMENT PANEL ---------- */
+  .panel{
+    background:var(--parchment);
+    color:var(--navy-text);
+    border-radius:3px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.55);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:0;
+  }
+  .about-copy{padding:44px 46px;}
+  .about-copy p{font-size:16px; line-height:1.75; margin:0 0 16px; color:var(--navy-text);}
+  .about-copy p:last-child{margin-bottom:0;}
+  .about-copy .lede{
+    font-family:var(--serif); font-size:21px; font-style:italic; color:var(--navy-text);
+    line-height:1.5; margin-bottom:20px;
+  }
+  .about-edu{
+    padding:44px 46px;
+    border-left:1px dashed var(--brass-dim);
+    background:var(--parchment-dim);
+  }
+  .about-edu h3{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--brass-dim); margin:0 0 16px;
+  }
+  .about-edu .school{
+    font-family:var(--serif); font-size:21px; font-weight:600; margin:0 0 4px; color:var(--navy-text);
+  }
+  .about-edu .college{font-size:14px; color:var(--navy-text-dim); margin:0 0 18px;}
+  .edu-line{
+    display:flex; justify-content:space-between; gap:10px;
+    font-size:14px; padding:9px 0; border-bottom:1px dotted rgba(27,42,68,0.2);
+  }
+  .edu-line:last-of-type{border-bottom:none;}
+  .edu-line dt{color:var(--navy-text-dim);}
+  .edu-line dd{margin:0; font-family:var(--mono); font-weight:600; text-align:right;}
+  .course-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .course-tags span{
+    font-size:12px; padding:5px 10px; border:1px solid rgba(27,42,68,0.22);
+    border-radius:20px; color:var(--navy-text-dim);
+  }
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .about-edu{border-left:none; border-top:1px dashed var(--brass-dim);}
+  }
+
+  /* ---------- EXPERIENCE (ledger) ---------- */
+  .ledger{
+    padding:10px 0;
+  }
+  .ledger-head{
+    display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--brass); padding:0 0 14px; border-bottom:1px solid rgba(201,162,75,0.35);
+  }
+  .entry{
+    padding:30px 0;
+    border-bottom:1px solid rgba(201,162,75,0.18);
+  }
+  .entry:last-child{border-bottom:none; padding-bottom:6px;}
+  .entry-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:18px; flex-wrap:wrap; margin-bottom:6px;
+  }
+  .entry-role{
+    font-family:var(--serif); font-size:22px; font-weight:600; color:var(--cream-text);
+  }
+  .entry-role .org{color:var(--brass); font-weight:500;}
+  .entry-meta{
+    font-family:var(--mono); font-size:12.5px; color:var(--cream-text-dim);
+    white-space:nowrap;
+  }
+  .entry-loc{font-size:13.5px; color:var(--cream-text-dim); margin-bottom:14px;}
+  ul.entry-bullets{margin:0; padding-left:20px; color:var(--cream-text-dim);}
+  ul.entry-bullets li{margin-bottom:8px; font-size:15px; line-height:1.65;}
+  ul.entry-bullets li::marker{color:var(--brass);}
+
+  /* ---------- LEADERSHIP cards ---------- */
+  .lead-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:26px;
+  }
+  .lead-card{
+    background:var(--ink-2);
+    border:1px solid rgba(201,162,75,0.22);
+    border-radius:3px;
+    padding:32px 30px;
+  }
+  .lead-card .role-line{
+    display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;
+    margin-bottom:2px;
+  }
+  .lead-card h3{
+    font-family:var(--serif); font-size:20px; font-weight:600; margin:0;
+    color:var(--cream-text);
+  }
+  .lead-card .date{font-family:var(--mono); font-size:12px; color:var(--brass); white-space:nowrap;}
+  .lead-card .org-loc{font-size:13.5px; color:var(--cream-text-dim); margin-bottom:16px;}
+  .lead-card ul{margin:0; padding-left:18px; color:var(--cream-text-dim);}
+  .lead-card li{margin-bottom:8px; font-size:14.5px; line-height:1.6;}
+  .lead-card li::marker{color:var(--green);}
+
+  @media (max-width:760px){.lead-grid{grid-template-columns:1fr;}}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:0;
+  }
+  .skills-col{padding:40px 42px;}
+  .skills-col + .skills-col{border-left:1px dashed rgba(27,42,68,0.2);}
+  .skills-col h3{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--brass-dim); margin:0 0 20px;
+  }
+  .bar-row{margin-bottom:16px;}
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-label{
+    display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; color:var(--navy-text);
+  }
+  .bar-track{height:5px; background:rgba(27,42,68,0.12); border-radius:3px; overflow:hidden;}
+  .bar-fill{height:100%; background:linear-gradient(90deg, var(--brass-dim), var(--brass)); border-radius:3px;}
+
+  .tag-cloud{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag-cloud span{
+    font-size:13.5px; padding:8px 14px; background:rgba(27,42,68,0.06);
+    border:1px solid rgba(27,42,68,0.16); border-radius:20px; color:var(--navy-text);
+  }
+  .lang-row{display:flex; gap:26px; margin-top:22px;}
+  .lang-row div{font-size:14px;}
+  .lang-row .lang-name{font-weight:600; color:var(--navy-text);}
+  .lang-row .lang-note{color:var(--navy-text-dim); font-size:12.5px;}
+
+  @media (max-width:760px){
+    .skills-grid{grid-template-columns:1fr;}
+    .skills-col + .skills-col{border-left:none; border-top:1px dashed rgba(27,42,68,0.2);}
+  }
+
+  /* ---------- INTERESTS + HONORS ---------- */
+  .footer-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:60px;
+  }
+  .interest-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:12px;}
+  .interest-list li{
+    font-family:var(--serif); font-style:italic; font-size:16px;
+    padding:10px 18px; border:1px solid rgba(201,162,75,0.3); border-radius:3px;
+    color:var(--cream-text);
+  }
+  .honors-list{list-style:none; margin:0; padding:0;}
+  .honors-list li{
+    display:flex; gap:12px; padding:12px 0; border-bottom:1px solid rgba(201,162,75,0.15);
+    font-size:14.5px; color:var(--cream-text-dim);
+  }
+  .honors-list li:last-child{border-bottom:none;}
+  .honors-list .dot{color:var(--green); font-family:var(--mono);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer.site-footer{
+    border-top:1px solid rgba(201,162,75,0.22);
+    padding:70px 0 40px;
+  }
+  .contact-cta{
+    font-family:var(--serif);
+    font-size:clamp(30px, 4.4vw, 46px);
+    font-weight:600;
+    max-width:640px;
+    margin:0 0 30px;
+    color:var(--cream-text);
+  }
+  .contact-cta a{color:var(--brass); text-decoration-color:rgba(201,162,75,0.4);}
+  .contact-row{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end;
+    gap:20px; margin-top:50px; padding-top:26px; border-top:1px solid rgba(201,162,75,0.15);
+  }
+  .contact-links{display:flex; flex-wrap:wrap; gap:26px; font-size:14px;}
+  .contact-links a{text-decoration:none; color:var(--cream-text-dim); transition:color .2s ease;}
+  .contact-links a:hover{color:var(--brass);}
+  .fine-print{font-family:var(--mono); font-size:11.5px; color:var(--cream-text-dim); opacity:0.7;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  @media (max-width:760px){
+    nav.links{display:none;}
+    .hero-stats{grid-template-columns:repeat(2,1fr); row-gap:26px;}
+    .footer-grid{grid-template-columns:1fr; gap:40px;}
+    .section-note{display:none;}
+    .about-copy, .about-edu{padding:32px 26px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="nav-mark">Gia Nguyen <span class="ticker">GN · FIN</span></a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="ticker-tape" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="up">EXCEL</span><span class="up">TABLEAU</span><span class="flat">POWERPOINT</span><span class="up">FINANCIAL MODELING</span><span class="flat">CLIENT RELATIONSHIP MGMT</span><span class="up">SALES</span><span class="flat">TEAM LEADERSHIP</span><span class="up">INVESTMENTS</span><span class="flat">OUTLOOK</span><span class="up">PROBLEM SOLVING</span>
+      <span class="up">EXCEL</span><span class="up">TABLEAU</span><span class="flat">POWERPOINT</span><span class="up">FINANCIAL MODELING</span><span class="flat">CLIENT RELATIONSHIP MGMT</span><span class="up">SALES</span><span class="flat">TEAM LEADERSHIP</span><span class="up">INVESTMENTS</span><span class="flat">OUTLOOK</span><span class="up">PROBLEM SOLVING</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="hero-chart" viewBox="0 0 1040 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lineFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3FA36B" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#3FA36B" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polyline points="0,360 90,340 180,352 270,300 360,318 450,250 540,270 630,190 720,210 810,120 900,150 1040,70"
+        fill="none" stroke="#C9A24B" stroke-width="1.5" opacity="0.55"/>
+      <polygon points="0,360 90,340 180,352 270,300 360,318 450,250 540,270 630,190 720,210 810,120 900,150 1040,70 1040,420 0,420"
+        fill="url(#lineFade)"/>
+    </svg>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Tampa, FL &amp; Northern Virginia</p>
+      <h1 class="hero-name">Gia Nguyen<br><em>Finance, quantified.</em></h1>
+      <p class="hero-role">Rising senior at the <strong>USF Muma College of Business</strong>, studying Finance and Business Analytics &amp; Information Systems — building a career at the intersection of client relationships, capital markets, and data.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:gianguyen1226@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="http://www.linkedin.com/in/gia-nguyen-2677712a1" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="#experience">View experience</a>
+      </div>
+      <dl class="hero-stats">
+        <div class="stat"><dt>GPA</dt><dd>3.57<small>/ 4.0</small></dd></div>
+        <div class="stat"><dt>Graduating</dt><dd>May '27<small>Muma College of Business</small></dd></div>
+        <div class="stat"><dt>Languages</dt><dd>2<small>English · Vietnamese</small></dd></div>
+        <div class="stat"><dt>Client Touchpoints</dt><dd>100+<small>daily at State Farm</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ABOUT + EDUCATION -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-num">01 / Profile</p>
+          <h2 class="section-title">About &amp; Education</h2>
+        </div>
+        <p class="section-note">A snapshot of where I've studied and what drives my work in finance.</p>
+      </div>
+      <div class="panel about-grid reveal">
+        <div class="about-copy">
+          <p class="lede">I like the moment a spreadsheet turns into a decision.</p>
+          <p>My work sits between people and numbers — a season managing insurance client relationships at State Farm, a semester budget I'm accountable for at Delta Tau Delta, and a growing interest in how investment products actually get built, which I've explored through Raymond James's Corporate Mentorship Program.</p>
+          <p>I'm drawn to roles where financial modeling and client communication meet: reading the data, then explaining what it means to the person across the table.</p>
+        </div>
+        <div class="about-edu">
+          <h3>Education</h3>
+          <p class="school">University of South Florida</p>
+          <p class="college">Muma College of Business — Tampa, Florida</p>
+          <div class="edu-line"><dt>Degree</dt><dd>B.S., Finance &amp; Business Analytics/IS</dd></div>
+          <div class="edu-line"><dt>GPA</dt><dd>3.57 / 4.0</dd></div>
+          <div class="edu-line"><dt>Expected Graduation</dt><dd>May 2027</dd></div>
+          <div class="course-tags">
+            <span>Principles of Financial Accounting</span>
+            <span>Business Analytics</span>
+            <span>Principles of Investments</span>
+            <span>Financial Modeling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-num">02 / Record</p>
+          <h2 class="section-title">Professional Experience</h2>
+        </div>
+        <p class="section-note">Three roles, one throughline: high-volume client care.</p>
+      </div>
+      <div class="ledger reveal">
+        <div class="ledger-head"><span>Position</span><span>Dates</span></div>
+
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-role">Sales and Service Intern · <span class="org">State Farm</span></div>
+            <div class="entry-meta">May 2025 — Present</div>
+          </div>
+          <div class="entry-loc">Fairfax, VA</div>
+          <ul class="entry-bullets">
+            <li>Manage 100+ client interactions daily, reviewing account information, billing, and payment concerns while providing timely customer support.</li>
+            <li>Support new business development by contacting prospective clients about auto, homeowners, and life insurance needs, and consistently follow up on sales leads through the agency's CRM system.</li>
+            <li>Review existing client accounts to identify upcoming policy changes and renewal opportunities, reconnecting with customers and coordinating follow-up with licensed agents.</li>
+            <li>Assist client retention efforts by reconnecting with former customers, addressing service concerns, and identifying opportunities for the agency to regain their business.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-role">Server · <span class="org">Chantilly National Golf &amp; Country Club</span></div>
+            <div class="entry-meta">Apr 2023 — Jul 2024</div>
+          </div>
+          <div class="entry-loc">Centreville, VA</div>
+          <ul class="entry-bullets">
+            <li>Managed payments and large checks for parties of up to 16 guests while providing service to 300+ club members.</li>
+            <li>Built strong member relationships, contributing to a more personalized and welcoming atmosphere.</li>
+            <li>Supported private events — weddings, holiday brunches, sports banquets — with up to 200 guests, assisting with setup, service, and breakdown.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-role">Front of House Team Member · <span class="org">Chick-fil-A</span></div>
+            <div class="entry-meta">Apr 2021 — Apr 2023</div>
+          </div>
+          <div class="entry-loc">South Riding, VA</div>
+          <ul class="entry-bullets">
+            <li>Delivered excellent customer service by accurately fulfilling guest needs and resolving concerns.</li>
+            <li>Communicated and relayed 100+ customer orders per shift to the kitchen and front-of-house team to ensure fast service.</li>
+            <li>Processed drive-thru orders and payments efficiently while maintaining accuracy and reducing wait times during peak hours.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-num">03 / Beyond the Classroom</p>
+          <h2 class="section-title">Leadership &amp; Professional Development</h2>
+        </div>
+        <p class="section-note">Budgets, events, and firsthand exposure to the industry.</p>
+      </div>
+      <div class="lead-grid reveal">
+        <div class="lead-card">
+          <div class="role-line"><h3>Social Chair, Delta Tau Delta</h3><span class="date">Dec 2024 – May 2026</span></div>
+          <div class="org-loc">Tampa, FL</div>
+          <ul>
+            <li>Planned and coordinated 8+ social events for 100+ attendees, managing venues, scheduling, decorations, and logistics.</li>
+            <li>Managed a $1,500 semester budget while raising additional funds from members to support larger events.</li>
+            <li>Coordinated with sororities and fraternities to organize joint events, invitations, and relationships.</li>
+            <li>Led event planning end to end — venue selection, supply purchasing, promotion, and execution.</li>
+          </ul>
+        </div>
+        <div class="lead-card">
+          <div class="role-line"><h3>Active Member — Structured Investments Job Shadow</h3><span class="date">Aug 2024 – Present</span></div>
+          <div class="org-loc">Corporate Mentorship Program / Raymond James — Tampa/St. Petersburg, FL</div>
+          <ul>
+            <li>Shadowed Evan Cain within Structured Investments, gaining firsthand exposure to investment products and the day-to-day responsibilities of a finance professional.</li>
+            <li>Gained exposure to corporate finance, professional communication, networking, and workplace expectations.</li>
+            <li>Participated in professional development activities including business pitches, networking events, and career preparation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-num">04 / Toolkit</p>
+          <h2 class="section-title">Skills &amp; Achievements</h2>
+        </div>
+        <p class="section-note">What I work with, and how I work with people.</p>
+      </div>
+      <div class="panel skills-grid reveal">
+        <div class="skills-col">
+          <h3>Technical Skills</h3>
+          <div class="bar-row">
+            <div class="bar-label"><span>Microsoft Excel</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Tableau</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>PowerPoint</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Word</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Outlook</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="lang-row">
+            <div><div class="lang-name">English</div><div class="lang-note">Fluent</div></div>
+            <div><div class="lang-name">Vietnamese</div><div class="lang-note">Fluent</div></div>
+          </div>
+        </div>
+        <div class="skills-col">
+          <h3>Core Skills</h3>
+          <div class="tag-cloud">
+            <span>Client Relationship Management</span>
+            <span>Sales</span>
+            <span>Communication</span>
+            <span>Team Leadership</span>
+            <span>Problem Solving</span>
+          </div>
+          <h3 style="margin-top:30px;">Honors &amp; Activities</h3>
+          <ul class="honors-list" style="margin:0;">
+            <li><span class="dot">▲</span> USF Dean's List — Fall 2023</li>
+            <li><span class="dot">▲</span> DECA Club Member — Spring 2023</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <div class="wrap footer-grid reveal">
+      <div>
+        <p class="section-num">05 / Outside the Ledger</p>
+        <h2 class="section-title" style="margin-bottom:26px;">Interests</h2>
+        <ul class="interest-list">
+          <li>Financial Markets</li>
+          <li>Investing</li>
+          <li>Personal Finance</li>
+          <li>Fitness</li>
+          <li>Traveling</li>
+          <li>Cooking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p class="section-num reveal">06 / Contact</p>
+      <p class="contact-cta reveal">Open to full-time roles starting Summer 2027 in finance, analytics, and client-facing markets — say hello at <a href="mailto:gianguyen1226@gmail.com">gianguyen1226@gmail.com</a>.</p>
+      <div class="contact-row">
+        <div class="contact-links">
+          <a href="mailto:gianguyen1226@gmail.com">gianguyen1226@gmail.com</a>
+          <a href="tel:+15716416272">(571) 641-6272</a>
+          <a href="http://www.linkedin.com/in/gia-nguyen-2677712a1" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <p class="fine-print">TAMPA, FL — UPDATED 2026</p>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
